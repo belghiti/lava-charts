@@ -12,7 +12,7 @@ class ArrowFormatTest extends ProvidersTestCase
 {
     public $json = '{"base":1}';
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

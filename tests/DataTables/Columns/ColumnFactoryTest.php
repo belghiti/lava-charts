@@ -12,7 +12,7 @@ class ColumnFactoryTest extends ProvidersTestCase
      */
     public $columnFactory;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -33,20 +33,22 @@ class ColumnFactoryTest extends ProvidersTestCase
 
     /**
      * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnType
-     * @covers \Khill\Lavacharts\DataTables\Columns\ColumnFactory::create
+
      */
     public function testCreateColumnsWithBadValue()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnType::class);
         $this->columnFactory->create('milkshakes');
     }
 
     /**
      * @dataProvider nonStringProvider
      * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnType
-     * @covers \Khill\Lavacharts\DataTables\Columns\ColumnFactory::create
+
      */
     public function testCreateColumnsWithBadTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnType::class);
         $this->columnFactory->create($badTypes);
     }
 
@@ -104,10 +106,11 @@ class ColumnFactoryTest extends ProvidersTestCase
     /**
      * @depends testCreateColumnsWithTypeAndLabelAndFormatAndRole
      * @covers \Khill\Lavacharts\DataTables\Columns\ColumnFactory::create
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnRole
+
      */
     public function testCreateColumnsWithTypeAndLabelAndFormatAndRoleWithBadRole()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnRole::class);
         $mockFormat = \Mockery::mock('\Khill\Lavacharts\DataTables\Formats\NumberFormat')->makePartial();
 
         $this->columnFactory->create('number', 'Label', $mockFormat, 'tacos');

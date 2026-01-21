@@ -12,7 +12,7 @@ class NumberFormatTest extends ProvidersTestCase
 {
     public $json = '{"decimalSymbol":".","fractionDigits":2,"groupingSymbol":",","negativeColor":"red","negativeParens":true,"pattern":"#,###","prefix":"$","suffix":"\/hr"}';
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -18,7 +18,7 @@ class VolcanoTest extends ProvidersTestCase
      */
     public $Volcano;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -104,10 +104,9 @@ class VolcanoTest extends ProvidersTestCase
      * @depends testStoreWithChart
      * @depends testCheckChart
      * @depends testGetChart
-     * @expectedException \Khill\Lavacharts\Exceptions\ChartNotFound
-     */
     public function testGetChartWithBadChartType()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\ChartNotFound::class);
         $this->volcano->store($this->mockLineChart);
         $this->volcano->get('LaserChart', $this->mockGoodLabel);
     }
@@ -117,10 +116,9 @@ class VolcanoTest extends ProvidersTestCase
      * @depends testStoreWithChart
      * @depends testCheckChart
      * @depends testGetChart
-     * @expectedException \Khill\Lavacharts\Exceptions\ChartNotFound
-     */
     public function testGetChartWithNonExistentLabel()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\ChartNotFound::class);
         $this->volcano->store($this->mockLineChart);
         $this->volcano->get('LineChart', $this->mockBadLabel);
     }
@@ -165,10 +163,9 @@ class VolcanoTest extends ProvidersTestCase
      * @depends testStoreWithDashboard
      * @depends testCheckDashboard
      * @depends testGetDashboard
-     * @expectedException \Khill\Lavacharts\Exceptions\DashboardNotFound
-     */
     public function testGetDashboardWithBadLabel()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\DashboardNotFound::class);
         $this->volcano->store($this->mockDashboard);
 
         $this->volcano->get('Dashboard', $this->mockBadLabel);

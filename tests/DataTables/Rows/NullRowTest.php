@@ -24,10 +24,9 @@ class NullRowTest extends ProvidersTestCase
     /**
      * @covers \Khill\Lavacharts\DataTables\Rows\NullRow::__construct
      * @dataProvider nonIntProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidParamType
-     */
     public function testConstructorWithBadTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidParamType::class);
         new NullRow($badTypes);
     }
 

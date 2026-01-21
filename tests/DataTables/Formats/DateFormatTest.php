@@ -12,7 +12,7 @@ class DateFormatTest extends ProvidersTestCase
 {
     public $json = '{"formatType":"short","pattern":"Y-m-d","timeZone":"PDT"}';
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->dateFormat = new DateFormat([
             'formatType' => 'short',

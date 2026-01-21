@@ -9,7 +9,7 @@ use Khill\Lavacharts\Dashboards\Dashboard;
  */
 class DashboardTest extends DashboardsTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -26,6 +26,7 @@ class DashboardTest extends DashboardsTestCase
      */
     public function testBindingFactoryWithBadTypes()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidBindings::class);
         $this->dashboard->bind(612345, 'tacos');
         $this->dashboard->bind(61.345, []);
         $this->dashboard->bind([], false);

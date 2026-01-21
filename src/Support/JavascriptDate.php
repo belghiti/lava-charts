@@ -8,17 +8,29 @@ class JavascriptDate extends Carbon
 {
     /**
      * JavascriptDate constructor.
+     *
+     * @param DateTimeInterface|string|null $time
+     * @param DateTimeZone|string|null      $timezone
      */
-    public function __construct()
+    public function __construct($time = null, $timezone = null)
     {
-        $tz   = null;
-        $hour = null;
-        $args = func_get_args();
+        parent::__construct($time, $timezone);
+    }
 
-        if (isset($args[6])) {
-            $tz = $args[6];
-        }
-
+    /**
+     * Create a new JavascriptDate instance.
+     *
+     * @param int|null $year
+     * @param int|null $month
+     * @param int|null $day
+     * @param int|null $hour
+     * @param int|null $minute
+     * @param int|null $second
+     * @param mixed    $timezone
+     * @return static
+     */
+    public static function createFromJs($year = null, $month = null, $day = null, $hour = null, $minute = null, $second = null, $timezone = null)
+    {
         $defaults = array_combine(array(
             'year',
             'month',
@@ -28,20 +40,14 @@ class JavascriptDate extends Carbon
             'second',
         ), explode('-', date('Y-n-j-G-i-s', time())));
 
-        $year  = isset($args[0]) ? $args[0]    : $defaults['year'];
-        $month = isset($args[1]) ? $args[1] +1 : $defaults['month'];
-        $day   = isset($args[2]) ? $args[2]    : $defaults['day'];
+        $year   = $year   !== null ? $year   : $defaults['year'];
+        $month  = $month  !== null ? $month + 1 : $defaults['month'];
+        $day    = $day    !== null ? $day    : $defaults['day'];
+        $hour   = $hour   !== null ? $hour   : $defaults['hour'];
+        $minute = $minute !== null ? $minute : $defaults['minute'];
+        $second = $second !== null ? $second : $defaults['second'];
 
-        if (isset($args[3]) === false) {
-            $hour = $defaults['hour'];
-            $minute = isset($args[4]) ? $args[4] : $defaults['minute'];
-            $second = isset($args[5]) ? $args[5] : $defaults['second'];
-        } else {
-            $minute = isset($args[4]) ? $args[4] : 0;
-            $second = isset($args[5]) ? $args[5] : 0;
-        }
-
-        return parent::__construct(sprintf('%s-%s-%s %s:%02s:%02s', $year, $month, $day, $hour, $minute, $second), $tz);
+        return new static(sprintf('%s-%s-%s %s:%02s:%02s', $year, $month, $day, $hour, $minute, $second), $timezone);
     }
 
 }

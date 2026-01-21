@@ -11,7 +11,7 @@ use Khill\Lavacharts\DataTables\Columns\Column;
  */
 class ColumnTest extends ProvidersTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

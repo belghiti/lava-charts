@@ -9,7 +9,7 @@ class CellTest extends ProvidersTestCase
 {
     public $Cell;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
     }
@@ -29,11 +29,9 @@ class CellTest extends ProvidersTestCase
 
     /**
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidParamType
-     * @covers \Khill\Lavacharts\DataTables\Cells\Cell::__construct
-     */
     public function testConstructorArgFormatWithBadType($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidParamType::class);
         new Cell(1, $badTypes);
     }
     

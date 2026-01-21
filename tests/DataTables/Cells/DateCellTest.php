@@ -50,30 +50,33 @@ class DateCellTest extends ProvidersTestCase
     }
 
     /**
-     * @expectedException \Exception
+
      * @covers \Khill\Lavacharts\DataTables\Cells\DateCell::parseString
      */
     public function testParseStringWithBadDateTimeString()
     {
+        $this->expectException(\Exception::class);
         DateCell::parseString('132/06/199210');
     }
 
     /**
      * @dataProvider nonStringOrNullProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidDateTimeString
+
      * @covers \Khill\Lavacharts\DataTables\Cells\DateCell::parseString
      */
     public function testParseStringWithBadTypesForDateTime($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidDateTimeString::class);
         DateCell::parseString($badTypes);
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidDateTimeFormat
+
      * @covers \Khill\Lavacharts\DataTables\Cells\DateCell::parseString
      */
     public function testParseStringWithBadFormatString()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidDateTimeFormat::class);
         DateCell::parseString('1/2/2003', 'sushi');
     }
 
@@ -81,9 +84,10 @@ class DateCellTest extends ProvidersTestCase
      * @dataProvider nonStringProvider
      * @covers \Khill\Lavacharts\DataTables\Cells\DateCell::parseString
      */
-    public function testParseStringWithBadTypesForFormat()
+    public function testParseStringWithBadTypesForFormat($badFormat)
     {
-        DateCell::parseString('1/2/2003', ['imnotaformat']);
+        $cell = DateCell::parseString('1/2/2003', $badFormat);
+        $this->assertInstanceOf(DateCell::class, $cell);
     }
 
     /**

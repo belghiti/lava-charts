@@ -10,13 +10,15 @@ class Bar {
     public $barVar = 2;
 }
 
-class ArrayReduceTest extends \PHPUnit_Framework_TestCase
+use PHPUnit\Framework\TestCase;
+
+class ArrayReduceTest extends TestCase
 {
     public $mixedTypes;
     public $randomTypes;
     public $sameTypes;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

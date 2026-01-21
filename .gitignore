@@ -8,6 +8,7 @@ javascript/renders/
 javascript/phantomjs/renders/
 
 composer.phar
+.phpunit.cache/
 
 *.log
 *.sublime-*

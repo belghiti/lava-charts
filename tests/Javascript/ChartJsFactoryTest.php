@@ -15,7 +15,7 @@ use Khill\Lavacharts\DataTables\DataTable;
  */
 class ChartJsFactoryTest extends ProvidersTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -1,3 +1,8 @@
+- 3.2.0
+  - Added support for Carbon 3 / Laravel 12.
+  - Refactored test suite for PHPUnit 10+ compatibility.
+  - **Breaking Change**: `JavascriptDate` constructor now follows `Carbon` signature. Use `JavascriptDate::createFromJs(...)` for legacy behavior.
+
 - 3.1.9
   - Fixing bug where using `setOptions` instead of the constructor skipped the processing of `png` and `material` attributes.
 

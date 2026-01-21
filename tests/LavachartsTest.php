@@ -2,7 +2,6 @@
 
 namespace Khill\Lavacharts\Tests;
 
-use Khill\Lavacharts\Charts\ChartFactory;
 use Khill\Lavacharts\Lavacharts;
 
 /**
@@ -10,7 +9,7 @@ use Khill\Lavacharts\Lavacharts;
  */
 class LavachartsTest extends ProvidersTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -71,10 +70,11 @@ class LavachartsTest extends ProvidersTestCase
 
     /**
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidLabel
+
      */
     public function testExistsWithNonStringInputForLabel($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidLabel::class);
         $this->lava->LineChart('TestChart', $this->partialDataTable);
 
         $this->assertFalse($this->lava->exists('LineChart', $badTypes));
@@ -164,10 +164,11 @@ class LavachartsTest extends ProvidersTestCase
 
     /**
      * @depends testCreateDataTableViaAlias
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidDivDimensions
+
      */
     public function testRenderChartWithDivAndBadDimensionType()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidDivDimensions::class);
         $this->lava->LineChart('test', $this->partialDataTable);
 
         $this->assertTrue(is_string($this->lava->render('LineChart', 'test', 'test-div', 'TacosTacosTacos')));
@@ -175,10 +176,11 @@ class LavachartsTest extends ProvidersTestCase
 
     /**
      * @depends testCreateDataTableViaAlias
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidConfigValue
+
      */
     public function testRenderChartWithDivAndDimensionsWithBadValues()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidConfigValue::class);
         $this->lava->LineChart('my-chart', $this->partialDataTable);
 
         $dims = [
@@ -208,26 +210,29 @@ class LavachartsTest extends ProvidersTestCase
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidLavaObject
+
      */
     public function testRenderAliasWithInvalidLavaObject()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidLavaObject::class);
         $this->lava->renderTacoChart();
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidLabel
+
      */
     public function testCreateChartWithMissingLabel()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidLabel::class);
         $this->lava->LineChart();
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidLabel
+
      */
     public function testCreateChartWithInvalidLabel()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidLabel::class);
         $this->lava->LineChart(5, $this->partialDataTable);
     }
 

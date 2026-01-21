@@ -12,7 +12,7 @@ class BarFormatTest extends ProvidersTestCase
 {
     public $json = '{"base":10,"colorNegative":"red","colorPositive":"green","drawZeroLine":false,"max":100,"min":10,"showValue":true,"width":20}';
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

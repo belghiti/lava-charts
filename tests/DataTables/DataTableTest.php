@@ -14,7 +14,7 @@ class DataTableTest extends ProvidersTestCase
      */
     public $DataTable;
 
-    public $columnTypes = [
+    public static $columnTypes = [
         'BooleanColumn',
         'NumberColumn',
         'StringColumn',
@@ -23,7 +23,7 @@ class DataTableTest extends ProvidersTestCase
         'TimeOfDayColumn'
     ];
 
-    public $columnLabels = [
+    public static $columnLabels = [
         'tooltip',
         'Admin',
         'Unique Visitors',
@@ -37,7 +37,7 @@ class DataTableTest extends ProvidersTestCase
 
     public $tzNY = 'America/New_York';
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -46,7 +46,7 @@ class DataTableTest extends ProvidersTestCase
         $this->DataTable = new DataTable();
     }
 
-    public function createMock($class)
+    public function createTableMock($class)
     {
         return \Mockery::mock(DATATABLE_NS.$class);
     }
@@ -72,19 +72,19 @@ class DataTableTest extends ProvidersTestCase
         return $row[$cellIndex];
     }
 
-    public function columnCreationNameProvider()
+    public static function columnCreationNameProvider()
     {
         return array_map(function ($columnName) {
             return [$columnName];
-        }, $this->columnTypes);
+        }, self::$columnTypes);
     }
 
-    public function columnTypeAndLabelProvider()
+    public static function columnTypeAndLabelProvider()
     {
         $columns = [];
 
         foreach (ColumnFactory::$types as $index => $type) {
-            $columns[] = [$type, $this->columnLabels[$index]];
+            $columns[] = [$type, self::$columnLabels[$index]];
         }
 
         return $columns;
@@ -118,19 +118,21 @@ class DataTableTest extends ProvidersTestCase
     /**
      * @depends testSetTimezoneMethod
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidTimeZone
+
      */
     public function testSetTimezoneWithBadType($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidTimeZone::class);
         $this->DataTable->setTimezone($badTypes);
     }
 
     /**
      * @depends testSetTimezoneMethod
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidTimeZone
+
      */
     public function testSetTimezoneWithInvalidTimezone($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidTimeZone::class);
         $this->DataTable->setTimezone('Murica');
     }
 
@@ -157,10 +159,11 @@ class DataTableTest extends ProvidersTestCase
     /**
      * @depends testSetDateTimeFormat
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidDateTimeFormat
+
      */
     public function testSetDateTimeFormatWithBadTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidDateTimeFormat::class);
         $this->DataTable->setDateTimeFormat($badTypes);
     }
 
@@ -200,10 +203,11 @@ class DataTableTest extends ProvidersTestCase
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidConfigValue
+
      */
     public function testAddColumnWithBadTypes()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidConfigValue::class);
         $this->DataTable->addColumn(1);
         $this->DataTable->addColumn(1.1);
         $this->DataTable->addColumn(false);
@@ -231,11 +235,12 @@ class DataTableTest extends ProvidersTestCase
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnDefinition
+
      * @covers \Khill\Lavacharts\DataTables\DataTable::addColumns
      */
     public function testAddColumnsWithBadTypesInArray()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnDefinition::class);
         $this->DataTable->addColumns([
             5.6,
             15.6244,
@@ -244,11 +249,12 @@ class DataTableTest extends ProvidersTestCase
     }
 
     /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnType
+
      * @covers \Khill\Lavacharts\DataTables\DataTable::addColumns
      */
     public function testAddColumnsWithBadValuesInArray()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnType::class);
         $this->DataTable->addColumns([
             [5, 'falcons'],
             ['tacos', false]
@@ -272,10 +278,11 @@ class DataTableTest extends ProvidersTestCase
      * @dataProvider nonStringProvider
      * @depends testAddRoleColumn
      * @covers \Khill\Lavacharts\DataTables\DataTable::addRoleColumn
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnType
+
      */
     public function testAddRoleColumnWithBadColumnTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnType::class);
         $this->DataTable->addRoleColumn($badTypes, 'interval');
     }
 
@@ -283,20 +290,22 @@ class DataTableTest extends ProvidersTestCase
      * @dataProvider nonStringProvider
      * depends testAddRoleColumn
      * @covers \Khill\Lavacharts\DataTables\DataTable::addRoleColumn
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnRole
+
      */
     public function testAddRoleColumnWithBadRoleTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnRole::class);
         $this->DataTable->addRoleColumn('number', $badTypes);
     }
 
     /**
      * @depends testAddRoleColumn
      * @covers \Khill\Lavacharts\DataTables\DataTable::addRoleColumn
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnRole
+
      */
     public function testAddRoleColumnWithBadRoleValue()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnRole::class);
         $this->DataTable->addRoleColumn('number', 'stairs');
     }
 
@@ -328,10 +337,11 @@ class DataTableTest extends ProvidersTestCase
     /**
      * @depends testAddColumnViaNamedAlias
      * @dataProvider nonIntProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnIndex
+
      */
     public function testDropColumnWithBadType($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnIndex::class);
         $this->DataTable->addNumberColumn();
 
         $this->DataTable->dropColumn($badTypes);
@@ -339,11 +349,12 @@ class DataTableTest extends ProvidersTestCase
 
     /**
      * @depends testAddColumnViaNamedAlias
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnIndex
+
      * @covers \Khill\Lavacharts\DataTables\DataTable::dropColumn
      */
     public function testDropColumnWithNonExistentIndex()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnIndex::class);
         $this->DataTable->addNumberColumn();
         $this->DataTable->addNumberColumn();
         $this->DataTable->addNumberColumn();
@@ -506,11 +517,12 @@ class DataTableTest extends ProvidersTestCase
 
     /**
      * @depends testAddColumnViaNamedAlias
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidCellCount
+
      * @covers \Khill\Lavacharts\DataTables\DataTable::addRow
      */
     public function testAddRowWithMoreCellsThanColumns()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidCellCount::class);
         $this->DataTable->addDateColumn();
         $this->DataTable->addNumberColumn();
 
@@ -520,11 +532,12 @@ class DataTableTest extends ProvidersTestCase
     /**
      * @depends testAddColumnViaNamedAlias
      * @dataProvider nonCarbonOrDateStringProvider
-     * @expectedException \Exception
+
      * @covers \Khill\Lavacharts\DataTables\DataTable::addRow
      */
     public function testAddRowWithBadDateTypes($badDate)
     {
+        $this->expectException(\Exception::class);
         $this->DataTable->addDateColumn();
 
         $this->DataTable->addRow([$badDate]);
@@ -539,6 +552,8 @@ class DataTableTest extends ProvidersTestCase
         $this->DataTable->addDateColumn();
 
         $this->DataTable->addRow([]);
+
+        $this->assertEquals(1, $this->DataTable->getRowCount());
     }
 
     /**
@@ -590,7 +605,7 @@ class DataTableTest extends ProvidersTestCase
      */
     public function testFormatColumn()
     {
-        $mockDateFormat = $this->createMock('Formats\DateFormat');
+        $mockDateFormat = $this->createMock(DATATABLE_NS.'Formats\DateFormat');
 
         $this->DataTable->addDateColumn();
 
@@ -607,12 +622,13 @@ class DataTableTest extends ProvidersTestCase
     /**
      * @depends testAddColumnViaNamedAlias
      * @depends testFormatColumn
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnIndex
+
      * @covers \Khill\Lavacharts\DataTables\DataTable::formatColumn
      */
     public function testFormatColumnWithBadIndex()
     {
-        $mockDateFormat = $this->createMock('Formats\DateFormat');
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnIndex::class);
+        $mockDateFormat = $this->createMock(DATATABLE_NS.'Formats\DateFormat');
 
         $this->DataTable->addDateColumn();
 
@@ -626,8 +642,8 @@ class DataTableTest extends ProvidersTestCase
      */
     public function testFormatColumns()
     {
-        $mockDateFormat = $this->createMock('Formats\DateFormat');
-        $mockNumberFormat = $this->createMock('Formats\NumberFormat');
+        $mockDateFormat = $this->createMock(DATATABLE_NS.'Formats\DateFormat');
+        $mockNumberFormat = $this->createMock(DATATABLE_NS.'Formats\NumberFormat');
 
         $this->DataTable->addDateColumn();
         $this->DataTable->addNumberColumn();
@@ -658,8 +674,8 @@ class DataTableTest extends ProvidersTestCase
      */
     public function testGetFormattedColumns()
     {
-        $mockDateFormat = $this->createMock('Formats\DateFormat');
-        $mockNumberFormat = $this->createMock('Formats\NumberFormat');
+        $mockDateFormat = $this->createMock(DATATABLE_NS.'Formats\DateFormat');
+        $mockNumberFormat = $this->createMock(DATATABLE_NS.'Formats\NumberFormat');
 
         $this->DataTable->addDateColumn();
         $this->DataTable->addNumberColumn();
@@ -691,8 +707,8 @@ class DataTableTest extends ProvidersTestCase
      */
     public function testHasFormattedColumns()
     {
-        $mockDateFormat = $this->createMock('Formats\DateFormat');
-        $mockNumberFormat = $this->createMock('Formats\NumberFormat');
+        $mockDateFormat = $this->createMock(DATATABLE_NS.'Formats\DateFormat');
+        $mockNumberFormat = $this->createMock(DATATABLE_NS.'Formats\NumberFormat');
 
         $this->DataTable->addDateColumn();
         $this->DataTable->addNumberColumn();

@@ -10,7 +10,7 @@ class ControlWrapperTest extends ProvidersTestCase
     public $mockElementId;
     public $jsonOutput;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

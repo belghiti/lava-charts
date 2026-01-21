@@ -56,10 +56,11 @@ class RowTest extends ProvidersTestCase
      * @depends testConstructorWithCarbon
      * @dataProvider nonIntProvider
      * @covers \Khill\Lavacharts\DataTables\Rows\Row::getCell
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnIndex
+
      */
     public function testGetColumnValueWithBadType($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnIndex::class);
         $mockCarbon = \Mockery::mock('\Carbon\Carbon')->makePartial();
 
         $row = new Row([$mockCarbon, 1, 2.0]);
@@ -70,10 +71,11 @@ class RowTest extends ProvidersTestCase
     /**
      * @depends testConstructorWithCarbon
      * @covers \Khill\Lavacharts\DataTables\Rows\Row::getCell
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidColumnIndex
+
      */
     public function testGetColumnValueWithInvalidColumnIndex()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidColumnIndex::class);
         $row = new Row([1]);
 
         $row->getCell(41);

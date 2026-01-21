@@ -16,10 +16,10 @@ class ElementIdTest extends ProvidersTestCase
 
     /**
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidElementId
      */
     public function testElementIdWithBadTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidElementId::class);
         $elementId = new ElementId($badTypes);
     }
 }

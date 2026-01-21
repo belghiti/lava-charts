@@ -8,7 +8,7 @@ use Khill\Lavacharts\Tests\ProvidersTestCase;
 
 class FiltersTest extends ProvidersTestCase
 {
-    public function filterTypeProvider()
+    public static function filterTypeProvider()
     {
         return [
             ['CategoryFilter'],
@@ -81,6 +81,7 @@ class FiltersTest extends ProvidersTestCase
      */
     public function testConstructorWithInvalidType()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidParamType::class);
         new StringFilter(new \stdClass());
     }
 

@@ -7,9 +7,9 @@ use \Khill\Lavacharts\Tests\ProvidersTestCase;
 /**
  * @property \Khill\Lavacharts\Tests\Charts\MockChart mockChart
  */
-class ChartAndTraitsTest extends ProvidersTestCase
+class ParentChartTest extends ProvidersTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

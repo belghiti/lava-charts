@@ -9,7 +9,7 @@ use Khill\Lavacharts\Dashboards\Bindings\BindingFactory;
  */
 class BindingFactoryTest extends DashboardsTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -16,10 +16,10 @@ class LabelTest extends ProvidersTestCase
 
     /**
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidLabel
      */
     public function testLabelWithBadTypes($badTypes)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidLabel::class);
         $label = new Label($badTypes);
     }
 }

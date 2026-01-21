@@ -7,7 +7,7 @@ use Khill\Lavacharts\Tests\ProvidersTestCase;
 
 class FilterFactoryTest extends ProvidersTestCase
 {
-    public function filterTypeProvider()
+    public static function filterTypeProvider()
     {
         return [
             ['Category'],
@@ -57,19 +57,21 @@ class FilterFactoryTest extends ProvidersTestCase
 
     /**
      * @dataProvider nonStringProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidFilterType
+
      */
     public function testStaticCreateMethodWithInvalidType($badType)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidFilterType::class);
         FilterFactory::create($badType, 1);
     }
 
     /**
      * @dataProvider nonStringOrIntProvider
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidParamType
+
      */
     public function testStaticCreateMethodWithInvalidIndex($badType)
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidParamType::class);
         FilterFactory::create('String', $badType);
     }
 }

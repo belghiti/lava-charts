@@ -11,7 +11,7 @@ use Khill\Lavacharts\Tests\ProvidersTestCase;
  */
 class ChartBuilderTest extends ProvidersTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -5,9 +5,11 @@ namespace Khill\Lavacharts\Tests;
 use Khill\Lavacharts\Charts\ChartFactory;
 use Khill\Lavacharts\DataTables\Columns\ColumnFactory;
 
+use PHPUnit\Framework\TestCase;
+
 define('DATATABLE_NS', "\\Khill\\Lavacharts\\DataTables\\");
 
-abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
+abstract class ProvidersTestCase extends TestCase
 {
     /**
      * Namespace for Mocks
@@ -19,12 +21,14 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
      *
      * @var \Khill\Lavacharts\DataTables\DataTable
      */
+    use \Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
+
     protected $partialDataTable;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
-
+        
         /**
          * Setting timezone to avoid warning from Carbon
          */
@@ -64,7 +68,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    public function columnTypeProvider()
+    public static function columnTypeProvider()
     {
         return array_map(function ($columnType) {
             return [$columnType];
@@ -76,7 +80,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    public function chartTypeProvider()
+    public static function chartTypeProvider()
     {
         return array_map(function ($chartType) {
             return [$chartType];
@@ -115,7 +119,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         return \Mockery::mock('Khill\Lavacharts\DataTables\DataTable')->makePartial();
     }
 
-    public function nonStringOrIntProvider()
+    public static function nonStringOrIntProvider()
     {
         return [
             [3.2],
@@ -126,7 +130,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonIntOrPercentProvider()
+    public static function nonIntOrPercentProvider()
     {
         return [
             [3.2],
@@ -138,7 +142,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonCarbonOrDateStringProvider()
+    public static function nonCarbonOrDateStringProvider()
     {
         return [
             [9],
@@ -149,7 +153,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonCarbonOrDateOrEmptyArrayProvider()
+    public static function nonCarbonOrDateOrEmptyArrayProvider()
     {
         return [
             ['cheese'],
@@ -161,7 +165,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonStringOrNullProvider()
+    public static function nonStringOrNullProvider()
     {
         return [
             [9],
@@ -173,7 +177,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonStringProvider()
+    public static function nonStringProvider()
     {
         return [
             [9],
@@ -186,7 +190,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonBoolProvider()
+    public static function nonBoolProvider()
     {
         return [
             ['Imastring'],
@@ -197,7 +201,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonIntProvider()
+    public static function nonIntProvider()
     {
         return [
             ['Imastring'],
@@ -209,7 +213,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonFloatProvider()
+    public static function nonFloatProvider()
     {
         return [
             ['Imastring'],
@@ -221,7 +225,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonNumericProvider()
+    public static function nonNumericProvider()
     {
         return [
             ['Imastring'],
@@ -232,7 +236,7 @@ abstract class ProvidersTestCase extends \PHPUnit_Framework_TestCase
         ];
     }
 
-    public function nonArrayProvider()
+    public static function nonArrayProvider()
     {
         return [
             ['Imastring'],

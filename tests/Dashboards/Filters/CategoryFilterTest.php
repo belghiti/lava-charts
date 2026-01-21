@@ -33,11 +33,9 @@ class CategoryFilterTest extends ProvidersTestCase
         $this->assertEquals('CategoryFilter', $categoryFilter->getType());
     }
 
-    /**
-     * @expectedException \Khill\Lavacharts\Exceptions\InvalidParamType
-     */
     public function testSettingColumnIndexOrLabelWithConstructorAndBadValues()
     {
+        $this->expectException(\Khill\Lavacharts\Exceptions\InvalidParamType::class);
         new CategoryFilter([]);
         new CategoryFilter(1.2);
         new CategoryFilter(false);
